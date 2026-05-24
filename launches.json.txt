@@ -1,0 +1,53 @@
+[
+  {
+    "vehicle": "Honda Activa 7G",
+    "oem": "Honda",
+    "date": "20 May 2026",
+    "segment": "scooter",
+    "cc": "125cc",
+    "power": "7.6 BHP",
+    "feature": "CBS + Alloy Wheels",
+    "frontSize": "90/90-12",
+    "rearSize": "90/100-10",
+    "brand": "MRF Zapper"
+  },
+
+  {
+    "vehicle": "TVS iQube S",
+    "oem": "TVS",
+    "date": "18 May 2026",
+    "segment": "ev",
+    "cc": "EV",
+    "power": "4.4 kW",
+    "feature": "140 km Range",
+    "frontSize": "90/80-12",
+    "rearSize": "100/80-12",
+    "brand": "TVS Eurogrip"
+  },
+
+  {
+    "vehicle": "Royal Enfield Himalayan 650",
+    "oem": "Royal Enfield",
+    "date": "15 May 2026",
+    "segment": "adventure",
+    "cc": "650cc",
+    "power": "47 BHP",
+    "feature": "Wire Spoke Wheels",
+    "frontSize": "90/90-21",
+    "rearSize": "140/80-17",
+    "brand": "Pirelli Scorpion"
+  },
+
+  {
+    "vehicle": "Bajaj Pulsar NS400",
+    "oem": "Bajaj",
+    "date": "14 May 2026",
+    "segment": "sports",
+    "cc": "400cc",
+    "power": "40 BHP",
+    "feature": "Ride Modes",
+    "frontSize": "110/70-17",
+    "rearSize": "150/60-17",
+    "brand": "CEAT Zoom"
+  }
+]

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tyre Intelligence Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0f1117;
+  --surface:#171b26;
+  --surface2:#1e2333;
+  --border:rgba(255,255,255,0.08);
+  --text:#e8eaf0;
+  --muted:#8b90a0;
+  --accent:#1fd88e;
+  --blue:#4d9ef7;
+  --amber:#f5a623;
+  --coral:#ff6b5b;
+  --purple:#a78bfa;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  padding:24px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.title{
+  font-size:28px;
+  font-weight:600;
+}
+
+.subtitle{
+  color:var(--muted);
+}
+
+.live{
+  background:rgba(31,216,142,0.1);
+  color:var(--accent);
+  border:1px solid rgba(31,216,142,0.2);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+  margin-bottom:24px;
+}
+
+.stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.stat-value{
+  font-size:28px;
+  font-weight:600;
+}
+
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.filter-btn{
+  background:var(--surface);
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+}
+
+.filter-btn.active{
+  background:var(--accent);
+  color:#000;
+  font-weight:600;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+@media(max-width:900px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.launches{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:12px;
+}
+
+.vehicle{
+  font-size:20px;
+  font-weight:600;
+}
+
+.oem{
+  color:var(--muted);
+  margin-top:4px;
+  font-size:13px;
+}
+
+.badge{
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
+}
+
+.sports{
+  background:rgba(255,107,91,0.1);
+  color:var(--coral);
+}
+
+.ev{
+  background:rgba(31,216,142,0.1);
+  color:var(--accent);
+}
+
+.scooter{
+  background:rgba(77,158,247,0.1);
+  color:var(--blue);
+}
+
+.adventure{
+  background:rgba(245,166,35,0.1);
+  color:var(--amber);
+}
+
+.specs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+.tyres{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.tyre{
+  background:var(--surface2);
+  padding:12px;
+  border-radius:10px;
+}
+
+.tyre-label{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:6px;
+}
+
+.tyre-size{
+  font-family:'DM Mono',monospace;
+  color:var(--accent);
+  font-size:18px;
+  margin-bottom:4px;
+}
+
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+
+.panel-title{
+  margin-bottom:16px;
+  font-size:14px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+.brand-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+  <div>
+    <div class="title">Tyre Intelligence</div>
+    <div class="subtitle">Indian 2W OE Fitment Dashboard</div>
+  </div>
+
+  <div class="live">
+    LIVE DATA
+  </div>
+
+</div>
+
+<div class="stats">
+
+  <div class="stat">
+    <div class="stat-label">Launches</div>
+    <div class="stat-value" id="launchCount">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">OEMs</div>
+    <div class="stat-value" id="oemCount">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">EV Vehicles</div>
+    <div class="stat-value" id="evCount">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">Premium Bikes</div>
+    <div class="stat-value" id="premiumCount">0</div>
+  </div>
+
+</div>
+
+<div class="filters">
+
+  <button class="filter-btn active" onclick="filterVehicles('all',this)">All</button>
+  <button class="filter-btn" onclick="filterVehicles('sports',this)">Sports</button>
+  <button class="filter-btn" onclick="filterVehicles('scooter',this)">Scooters</button>
+  <button class="filter-btn" onclick="filterVehicles('ev',this)">EV</button>
+  <button class="filter-btn" onclick="filterVehicles('adventure',this)">Adventure</button>
+
+</div>
+
+<div class="grid">
+
+  <div class="launches" id="launchContainer"></div>
+
+  <div class="sidebar">
+
+    <div class="panel">
+
+      <div class="panel-title">
+        Top Tyre Brands
+      </div>
+
+      <div id="brandPanel"></div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="panel-title">
+        Popular Rear Sizes
+      </div>
+
+      <div id="sizePanel"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+let allVehicles = [];
+
+async function fetchLaunches(){
+
+  const response =
+    await fetch('./launches.json');
+
+  const data =
+    await response.json();
+
+  allVehicles = data;
+
+  renderVehicles(data);
+
+  updateStats(data);
+
+  updateInsights(data);
+
+}
+
+function renderVehicles(vehicles){
+
+  const container =
+    document.getElementById('launchContainer');
+
+  container.innerHTML = '';
+
+  vehicles.forEach(vehicle => {
+
+    container.innerHTML += `
+
+      <div class="card">
+
+        <div class="card-top">
+
+          <div>
+
+            <div class="vehicle">
+              ${vehicle.vehicle}
+            </div>
+
+            <div class="oem">
+              ${vehicle.oem} · ${vehicle.date}
+            </div>
+
+          </div>
+
+          <div class="badge ${vehicle.segment}">
+            ${vehicle.segment.toUpperCase()}
+          </div>
+
+        </div>
+
+        <div class="specs">
+
+          <span>${vehicle.cc}</span>
+          <span>•</span>
+          <span>${vehicle.power}</span>
+          <span>•</span>
+          <span>${vehicle.feature}</span>
+
+        </div>
+
+        <div class="tyres">
+
+          <div class="tyre">
+
+            <div class="tyre-label">FRONT</div>
+
+            <div class="tyre-size">
+              ${vehicle.frontSize}
+            </div>
+
+            <div>${vehicle.brand}</div>
+
+          </div>
+
+          <div class="tyre">
+
+            <div class="tyre-label">REAR</div>
+
+            <div class="tyre-size">
+              ${vehicle.rearSize}
+            </div>
+
+            <div>${vehicle.brand}</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+function updateStats(data){
+
+  document.getElementById('launchCount')
+    .innerText = data.length;
+
+  document.getElementById('oemCount')
+    .innerText =
+      [...new Set(data.map(v => v.oem))].length;
+
+  document.getElementById('evCount')
+    .innerText =
+      data.filter(v => v.segment === 'ev').length;
+
+  document.getElementById('premiumCount')
+    .innerText =
+      data.filter(v =>
+        v.segment === 'sports' ||
+        v.segment === 'adventure'
+      ).length;
+
+}
+
+function updateInsights(data){
+
+  const brands = {};
+
+  data.forEach(v => {
+
+    brands[v.brand] =
+      (brands[v.brand] || 0) + 1;
+
+  });
+
+  let brandHTML = '';
+
+  Object.entries(brands)
+    .forEach(([brand,count]) => {
+
+      brandHTML += `
+        <div class="brand-row">
+          <span>${brand}</span>
+          <strong>${count}</strong>
+        </div>
+      `;
+
+    });
+
+  document.getElementById('brandPanel')
+    .innerHTML = brandHTML;
+
+  const sizes = {};
+
+  data.forEach(v => {
+
+    sizes[v.rearSize] =
+      (sizes[v.rearSize] || 0) + 1;
+
+  });
+
+  let sizeHTML = '';
+
+  Object.entries(sizes)
+    .forEach(([size,count]) => {
+
+      sizeHTML += `
+        <div class="brand-row">
+          <span>${size}</span>
+          <strong>${count}</strong>
+        </div>
+      `;
+
+    });
+
+  document.getElementById('sizePanel')
+    .innerHTML = sizeHTML;
+
+}
+
+function filterVehicles(segment,btn){
+
+  document.querySelectorAll('.filter-btn')
+    .forEach(b => b.classList.remove('active'));
+
+  btn.classList.add('active');
+
+  if(segment === 'all'){
+
+    renderVehicles(allVehicles);
+
+    return;
+
+  }
+
+  const filtered =
+    allVehicles.filter(v =>
+      v.segment === segment
+    );
+
+  renderVehicles(filtered);
+
+}
+
+fetchLaunches();
+
+</script>
+
+</body>
+</html>
